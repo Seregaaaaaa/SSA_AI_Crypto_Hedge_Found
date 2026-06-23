@@ -88,7 +88,8 @@ _seen = set()
 LIVE_COINS: list[str] = []
 for _c in _TIER1 + _TIER2:
     if _c not in _seen:
-        _seen.add(_c); LIVE_COINS.append(_c)
+        _seen.add(_c)
+        LIVE_COINS.append(_c)
 
 # Dead-coin demo (SPEC §1, §5.1). Dates = onset of collapse.
 DEAD_COINS: dict[str, pd.Timestamp] = {

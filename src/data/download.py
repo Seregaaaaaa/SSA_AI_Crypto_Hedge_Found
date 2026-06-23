@@ -152,7 +152,8 @@ def download_all(start: str = U.START, end: str = U.END,
     for sym in U.ALL_COINS:
         yt = YF_TICKER.get(sym)
         if yt is None:
-            missing.append(sym); continue
+            missing.append(sym)
+            continue
         df = _fetch_one(sym, yt, start, end_exclusive)
         if df is None or df.empty:
             missing.append(sym)

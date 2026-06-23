@@ -12,7 +12,7 @@ The caller ffill-s the result before handing it to the engine.
 * `apply_vol_targeting` — scales the per-rebal basket by min(target/vol, cap),
   with a no-action deadband on the SCALE so we don't churn through fees on
   small wiggles. SPEC §0.3 trade-off is explicit: this trades ROI in calm
-  buyrans for stability in stress.
+  bull-runs for stability in stress.
 
 * `apply_deadband` — at the BASKET level: skip a rebal if the L1 distance from
   the last *kept* target is below `band`. Independent from the vol-targeting

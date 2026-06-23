@@ -9,11 +9,15 @@ framework. Five asserts cover the failure modes that matter:
   4. Sharpe on a hand-crafted example agrees with the metric implementation.
   5. Two runs under the same seed produce IDENTICAL results.
 
-Run with:  `python checks.py`
+Run with:  `python scripts/checks.py`
 """
 from __future__ import annotations
 
 import sys
+from pathlib import Path
+
+# Make `src` importable when running this file directly from scripts/.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import numpy as np
 import pandas as pd

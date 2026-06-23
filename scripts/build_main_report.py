@@ -4,8 +4,9 @@ Why a generator instead of editing the .ipynb directly: keeps the canonical
 source plain text (diff-friendly) and lets us grow the notebook level-by-level
 without merging notebook JSON conflicts.
 
-Each new level appends sections to NOTEBOOK_CELLS. Re-run this script to
-regenerate notebooks/Main_Report.ipynb.
+Each new level appends sections to NOTEBOOK_CELLS. Re-run this script
+(`python scripts/build_main_report.py`) to regenerate
+notebooks/Main_Report.ipynb.
 """
 from __future__ import annotations
 
@@ -916,7 +917,7 @@ def build():
         "nbformat": 4,
         "nbformat_minor": 5,
     }
-    out = Path(__file__).parent / "Main_Report.ipynb"
+    out = Path(__file__).resolve().parent.parent / "notebooks" / "Main_Report.ipynb"
     out.write_text(json.dumps(nb, indent=1, ensure_ascii=False))
     print(f"wrote {out}  ({len(cells)} cells)")
 
